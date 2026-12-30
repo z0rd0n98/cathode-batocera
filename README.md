@@ -8,12 +8,12 @@ Cathode was designed and built by [Henry Plant (hplant6)](https://github.com/hpl
 
 ## Install on Batocera
 
-You need Batocera v39 or newer and about 1 GB free on the `share` partition. The port is on the `batocera-port` branch.
+You need Batocera v39 or newer and about 1 GB free on the `share` partition. The port is on the `master` branch.
 
 1. Get the theme onto your computer:
 
    ```bash
-   git clone -b batocera-port https://github.com/z0rd0n98/cathode-batocera.git cathode-es-de
+   git clone https://github.com/z0rd0n98/cathode-batocera.git cathode-es-de
    ```
 
 2. Copy the folder to `/userdata/themes/` on the Batocera machine, so that `theme.xml` is at `/userdata/themes/cathode-es-de/theme.xml`. Either copy it into `themes` on the `share` network folder, or use rsync:
