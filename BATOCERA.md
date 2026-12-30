@@ -96,7 +96,7 @@ While editing, `F5` on a keyboard reloads the theme, and errors go to `/userdata
 
 ## License
 
-Creative Commons CC-BY-NC-SA, as with the original theme. All artwork credit goes to the original author.
+The original Cathode theme is the work of [Henry Plant](https://github.com/hplant6) and is published without a license, so no license is granted for it here. See [LICENSE](LICENSE) for the full notice. All artwork credit goes to the original author.
 
 ## Menus
 
