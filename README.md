@@ -1,6 +1,38 @@
 # Cathode for Batocera
 
-> This fork has been ported to Batocera. See [BATOCERA.md](BATOCERA.md) for installation and options. The original ES-DE layouts are in the git history and upstream at https://github.com/hplant6/cathode-es-de.
+> This fork has been ported to Batocera. See [BATOCERA.md](BATOCERA.md) for all install options, theme settings and maintenance notes. The original ES-DE layouts are in the git history and upstream at https://github.com/hplant6/cathode-es-de.
+
+## Install on Batocera
+
+You need Batocera v39 or newer and about 1 GB free on the `share` partition. The port is on the `batocera-port` branch.
+
+1. Get the theme onto your computer:
+
+   ```bash
+   git clone -b batocera-port <url-of-this-repository> cathode-es-de
+   ```
+
+2. Copy the folder to `/userdata/themes/` on the Batocera machine, so that `theme.xml` is at `/userdata/themes/cathode-es-de/theme.xml`. Either copy it into `themes` on the `share` network folder, or use rsync:
+
+   ```bash
+   rsync -av --exclude .git cathode-es-de/ root@batocera.local:/userdata/themes/cathode-es-de/
+   ```
+
+3. Restart EmulationStation, then choose `cathode-es-de` in Start > User interface settings > Theme set.
+
+To update, pull the latest changes, copy the whole folder again and restart EmulationStation.
+
+## Test the install
+
+With the media option set to Videos (Start > User interface settings > Theme configuration), open a game list and check:
+
+1. A game with a video: the cover art shows briefly, then the video plays with the CRT overlay on top.
+2. A game without a video: only the cover art shows, with no CRT overlay.
+3. The game count shows a number, and the rating stars, detail icons and divider lines are visible.
+4. The heart, book and "E" icons appear only for favorites, games with a manual and kids' games.
+5. Everything still looks right after scrolling quickly through the list.
+
+If something looks wrong, check `/userdata/system/logs/es_log.txt` for theme errors.
 
 # Original README: Cathode for ES-DE
 Cathode is an ES-DE theme designed with love as a tribute to the golden days of CRT gaming. Originally crafted for large TV displays, it has since evolved to support a wide variety of gaming handhelds. While standard aspect ratios are supported, new ones will be considered if enough requests are made. Cathode is always open to new features and suggestions, so feel free to add your own. 

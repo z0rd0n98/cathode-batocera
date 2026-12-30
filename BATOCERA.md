@@ -5,8 +5,8 @@ EmulationStation (theme format version 7). It reuses all of the original artwork
 sounds; only the XML layouts were rewritten, because Batocera's theme engine is not compatible with
 ES-DE's (ES-DE's `variant`, `colorScheme`, `aspectRatio` blocks and `gamelist` view don't exist in Batocera).
 
-Tested against: the Batocera EmulationStation theme reference (`THEMES.md`) and source. It has not yet been
-checked on real hardware, so treat the first install as a trial and report layout issues.
+Tested against: the Batocera EmulationStation theme reference (`THEMES.md`) and source, and on one real
+Batocera system. Not every color scheme, aspect ratio and view style has been checked, so please report layout issues.
 
 ## Requirements
 
