@@ -180,6 +180,12 @@
 
     <!-- ===================== Game lists (shared) ===================== -->
     <view name="basic, detailed, grid, video">
+        <sound name="launch">
+            <path>${launchSound}</path>
+        </sound>
+        <sound name="back">
+            <path>${backSound}</path>
+        </sound>
         <image name="background">
             <pos>0 0</pos>
             <size>1 1</size>
