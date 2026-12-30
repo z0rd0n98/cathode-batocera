@@ -39,6 +39,9 @@
     <!-- Theme options shown in Batocera's UI settings > theme configuration -->
     <include>./subsets.xml</include>
 
+    <!-- Dark menus matching ES-DE's default menu colour scheme -->
+    <include>./menu/menu.xml</include>
+
     <subset name="media" displayName="Background and preview media">
         <include name="videos" displayName="Videos">./media/videos.xml</include>
         <include name="images" displayName="Animated system view, still game previews">./media/images.xml</include>

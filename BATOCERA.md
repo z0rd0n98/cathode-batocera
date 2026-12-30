@@ -97,3 +97,7 @@ While editing, `F5` on a keyboard reloads the theme, and errors go to `/userdata
 ## License
 
 Creative Commons CC-BY-NC-SA, as with the original theme. All artwork credit goes to the original author.
+
+## Menus
+
+The Start and Select menus use the same dark colours, Akrobat font and switch/slider icons as ES-DE's default dark menu scheme (`batocera/menu/menu.xml`).
