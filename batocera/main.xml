@@ -215,6 +215,8 @@
             <alignment>left</alignment>
             <forceUppercase>true</forceUppercase>
         </text>
+        <!-- The "activate" storyboards on gcount and the badge icons change nothing visually; they make
+             Batocera's video view refresh {system:...} and {game:...} for the selected game. -->
         <text name="gcount" extra="true">
             <text>{system:total} GAMES</text>
             <pos>0.178 0.053</pos>
@@ -225,19 +227,32 @@
             <color>${transColor}</color>
             <alignment>right</alignment>
             <zIndex>50</zIndex>
+            <storyboard event="activate"><animation property="opacity" from="1" to="1" begin="0" duration="1"/></storyboard>
         </text>
     </view>
 
     <!-- Preview pane used by detailed / video / grid -->
     <view name="detailed, video, grid">
+        <!-- CRT overlay (frame + videothumbtop): only for games with a video.
+             The "activate" storyboard is required: without it Batocera's video view never
+             evaluates {game:...} on extras. Transparency is set in the color alpha because
+             Batocera resets opacity to 1 after scrolling. -->
         <image name="frame" extra="true">
+            <visible>${gameVideoOn} &amp;&amp; exists({game:video})</visible>
             <pos>0.014 0.09</pos>
             <size>0.372 0.39</size>
             <path>${inc}/images/frame2.gif</path>
-            <opacity>0.7</opacity>
+            <color>FFFFFFB3</color>
             <zIndex>36</zIndex>
+            <storyboard event="activate">
+                <animation property="opacity" from="0" to="0" begin="0" duration="400"/>
+                <animation property="opacity" from="0" to="1" begin="400" duration="400"/>
+            </storyboard>
         </image>
+        <!-- Still-preview modes only. With videos on, md_video draws the cover itself until the
+             video plays. {game:...} conditions do not work on built-in md_ elements. -->
         <image name="md_image">
+            <visible>${gameStill}</visible>
             <pos>0.2 0.284</pos>
             <origin>0.5 0.5</origin>
             <maxSize>0.36 0.36</maxSize>
@@ -253,19 +268,25 @@
             <delay>0.4</delay>
             <showSnapshotNoVideo>true</showSnapshotNoVideo>
             <showSnapshotDelay>true</showSnapshotDelay>
-            <snapshotSource>image</snapshotSource>
+            <snapshotSource>boxart</snapshotSource>
+            <defaultSnapshot>${inc}/images/empty-state.webp</defaultSnapshot>
             <effect>none</effect>
             <opacity>0.75</opacity>
             <roundCorners>0.01</roundCorners>
             <zIndex>31</zIndex>
         </video>
         <image name="videothumbtop" extra="true">
+            <visible>${gameVideoOn} &amp;&amp; exists({game:video})</visible>
             <pos>0.2 0.284</pos>
             <origin>0.5 0.5</origin>
             <maxSize>0.36 0.36</maxSize>
             <path>${inc}/images/cover.gif</path>
-            <opacity>0.1</opacity>
+            <color>FFFFFF1A</color>
             <zIndex>33</zIndex>
+            <storyboard event="activate">
+                <animation property="opacity" from="0" to="0" begin="0" duration="400"/>
+                <animation property="opacity" from="0" to="1" begin="400" duration="400"/>
+            </storyboard>
         </image>
         <image name="md_marquee">
             <pos>0.41 0.065</pos>
@@ -274,19 +295,21 @@
             <zIndex>45</zIndex>
         </image>
 
-        <image name="line1" extra="true"><pos>0.02 0.515</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
-        <image name="line2" extra="true"><pos>0.02 0.565</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
-        <image name="line3" extra="true"><pos>0.02 0.615</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
-        <image name="line4" extra="true"><pos>0.02 0.885</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
-        <image name="line5" extra="true"><pos>0.41 0.27</pos><origin>0 0.5</origin><maxSize>0.56 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line1" extra="true"><pos>0.02 0.515</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>./icons/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line2" extra="true"><pos>0.02 0.565</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>./icons/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line3" extra="true"><pos>0.02 0.615</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>./icons/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line4" extra="true"><pos>0.02 0.885</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>./icons/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line5" extra="true"><pos>0.41 0.27</pos><origin>0 0.5</origin><maxSize>0.56 0.5</maxSize><path>./icons/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
 
-        <image name="players-icon" extra="true"><pos>0.115 0.54</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/icon-players.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
-        <image name="genre-icon" extra="true"><pos>0.17 0.54</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/genre.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
-        <image name="date-icon" extra="true"><pos>0.02 0.59</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/release-date.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
-        <image name="developer-icon" extra="true"><pos>0.09 0.59</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/icon-developer.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
-        <image name="favorite-icon" extra="true"><visible>{game:favorite}</visible><pos>0.02 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>${inc}/images/badge-favorite.svg</path><color>cccccc</color><zIndex>65</zIndex></image>
-        <image name="manual-icon" extra="true"><visible>{game:hasManual}</visible><pos>0.05 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>${inc}/images/badge-manual.svg</path><color>cccccc</color><zIndex>65</zIndex></image>
-        <image name="kidgame-icon" extra="true"><visible>{game:kidGame}</visible><pos>0.08 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>${inc}/images/badge-kidgame.svg</path><color>cccccc</color><zIndex>65</zIndex></image>
+        <!-- ./icons: white copies with inline fills. Batocera's SVG reader ignores <style> blocks and
+             draws the _inc originals black, which cannot be tinted. -->
+        <image name="players-icon" extra="true"><pos>0.115 0.54</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>./icons/icon-players.svg</path><color>${baseColor}</color><zIndex>65</zIndex></image>
+        <image name="genre-icon" extra="true"><pos>0.17 0.54</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>./icons/genre.svg</path><color>${baseColor}</color><zIndex>65</zIndex></image>
+        <image name="date-icon" extra="true"><pos>0.02 0.59</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>./icons/release-date.svg</path><color>${baseColor}</color><zIndex>65</zIndex></image>
+        <image name="developer-icon" extra="true"><pos>0.09 0.59</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>./icons/icon-developer.svg</path><color>${baseColor}</color><zIndex>65</zIndex></image>
+        <image name="favorite-icon" extra="true"><visible>{game:favorite}</visible><pos>0.02 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>./icons/badge-favorite.svg</path><color>${baseColor}</color><zIndex>65</zIndex><storyboard event="activate"><animation property="opacity" from="1" to="1" begin="0" duration="1"/></storyboard></image>
+        <image name="manual-icon" extra="true"><visible>{game:hasManual}</visible><pos>0.05 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>./icons/badge-manual.svg</path><color>${baseColor}</color><zIndex>65</zIndex><storyboard event="activate"><animation property="opacity" from="1" to="1" begin="0" duration="1"/></storyboard></image>
+        <image name="kidgame-icon" extra="true"><visible>{game:kidGame}</visible><pos>0.08 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>./icons/badge-kidgame.svg</path><color>${baseColor}</color><zIndex>65</zIndex><storyboard event="activate"><animation property="opacity" from="1" to="1" begin="0" duration="1"/></storyboard></image>
 
         <text name="md_name">
             <pos>0.02 0.49</pos>
@@ -303,9 +326,10 @@
             <pos>0.02 0.54</pos>
             <origin>0 0.5</origin>
             <size>0 0.03</size>
-            <filledPath>${inc}/images/star_filled.svg</filledPath>
-            <unfilledPath>${inc}/images/star_unfilled.svg</unfilledPath>
-            <color>${highlightColor}</color>
+            <filledPath>./icons/star_filled.svg</filledPath>
+            <unfilledPath>./icons/star_unfilled.svg</unfilledPath>
+            <color>${baseColor}</color>
+            <unfilledColor>${baseColor}</unfilledColor>
             <zIndex>65</zIndex>
         </rating>
         <text name="md_players">
