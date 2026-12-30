@@ -1,8 +1,9 @@
 <!--
     Menu styling matched to ES-DE's built-in dark menu colour scheme
     (es-app/src/views/ViewController.cpp, setMenuColors(), "dark").
-    Switch and slider icons and the Akrobat font are copied from ES-DE's resources (MIT / OFL).
-    Batocera tints the frame and the white icons with these colours.
+    The Akrobat font is copied from ES-DE's resources (OFL).
+    Switch and slider icons are left to Batocera's built-in ones (same ES shapes, tinted by
+    the menutext colour); theme-supplied icons there load too late to be sized and get cut off.
 -->
 <theme>
     <formatVersion>7</formatVersion>
@@ -45,13 +46,6 @@
         <menuGrid name="menugrid">
             <separatorColor>303030FF</separatorColor>
         </menuGrid>
-        <menuSwitch name="menuswitch">
-            <pathOn>./on.svg</pathOn>
-            <pathOff>./off.svg</pathOff>
-        </menuSwitch>
-        <menuSlider name="menuslider">
-            <path>./slider_knob.svg</path>
-        </menuSlider>
         <helpsystem name="help">
             <textColor>808080FF</textColor>
             <iconColor>808080FF</iconColor>
