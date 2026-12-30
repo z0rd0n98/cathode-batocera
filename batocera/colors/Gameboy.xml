@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>AFC442</highlightColor>
+        <baseColor>2F5733</baseColor>
+        <subColor>204631</subColor>
+        <transColor>4F7436</transColor>
+        <gifColor>D7E894</gifColor>
+        <counterColor>D7E894</counterColor>
+        <selColor>D7E894</selColor>
+        <contColor>D7E894</contColor>
+        <lineColor>2F573350</lineColor>
+        <clock2>D7E894</clock2>
+        <vidColor>4F7436</vidColor>
+        <vidSat>0</vidSat>
+        <arcadeLogo>AFC442</arcadeLogo>
+        <consoleLogo>AFC442</consoleLogo>
+        <computerLogo>AFC442</computerLogo>
+        <scrollSound>./../_inc/sounds/8bit/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/8bit/select.wav</selectSound>
+        <backSound>./../_inc/sounds/8bit/back.wav</backSound>
+        <launchSound>./../_inc/sounds/8bit/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/8bit/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/8bit/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/8bit/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

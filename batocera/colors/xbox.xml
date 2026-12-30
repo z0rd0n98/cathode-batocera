@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>108810</highlightColor>
+        <baseColor>72A63F</baseColor>
+        <subColor>343434</subColor>
+        <transColor>FFFFFF90</transColor>
+        <gifColor>FFFFFF65</gifColor>
+        <counterColor>ffffff</counterColor>
+        <selColor>108810</selColor>
+        <contColor>ffffff25</contColor>
+        <lineColor>72A63F50</lineColor>
+        <clock2>72A63F</clock2>
+        <vidColor>ffffff</vidColor>
+        <vidSat>0</vidSat>
+        <arcadeLogo>ffffff</arcadeLogo>
+        <consoleLogo>ffffff</consoleLogo>
+        <computerLogo>ffffff</computerLogo>
+        <scrollSound>./../_inc/sounds/live/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/live/select.wav</selectSound>
+        <backSound>./../_inc/sounds/live/back.wav</backSound>
+        <launchSound>./../_inc/sounds/live/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/live/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/live/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/live/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

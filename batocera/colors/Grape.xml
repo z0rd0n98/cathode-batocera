@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>F063F2</highlightColor>
+        <baseColor>F2BF5E</baseColor>
+        <subColor>38108F</subColor>
+        <transColor>F2B872</transColor>
+        <gifColor>F063F2</gifColor>
+        <counterColor>F2BF5E</counterColor>
+        <selColor>38108F</selColor>
+        <contColor>762EA6</contColor>
+        <lineColor>F2BF5E50</lineColor>
+        <clock2>762EA6</clock2>
+        <vidColor>762EA6</vidColor>
+        <vidSat>.1</vidSat>
+        <arcadeLogo>F2BF5E</arcadeLogo>
+        <consoleLogo>F2BF5E</consoleLogo>
+        <computerLogo>F2BF5E</computerLogo>
+        <scrollSound>./../_inc/sounds/cathode/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/cathode/select.wav</selectSound>
+        <backSound>./../_inc/sounds/cathode/back.wav</backSound>
+        <launchSound>./../_inc/sounds/cathode/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/cathode/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/cathode/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/cathode/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

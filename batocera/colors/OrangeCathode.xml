@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>FF7700</highlightColor>
+        <baseColor>F27127</baseColor>
+        <subColor>D94929</subColor>
+        <transColor>FF9300</transColor>
+        <gifColor>F2A516</gifColor>
+        <counterColor>FF9300</counterColor>
+        <selColor>F2A516</selColor>
+        <contColor>FF7700</contColor>
+        <lineColor>F2712750</lineColor>
+        <clock2>FF7700</clock2>
+        <vidColor>F27127</vidColor>
+        <vidSat>0</vidSat>
+        <arcadeLogo>FF7700</arcadeLogo>
+        <consoleLogo>FF7700</consoleLogo>
+        <computerLogo>FF7700</computerLogo>
+        <scrollSound>./../_inc/sounds/8bit/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/8bit/select.wav</selectSound>
+        <backSound>./../_inc/sounds/8bit/back.wav</backSound>
+        <launchSound>./../_inc/sounds/8bit/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/8bit/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/8bit/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/8bit/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

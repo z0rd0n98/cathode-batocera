@@ -1,4 +1,8 @@
-# Cathode for ES-DE
+# Cathode for Batocera
+
+> This fork has been ported to Batocera. See [BATOCERA.md](BATOCERA.md) for installation and options. The original ES-DE layouts are in the git history and upstream at https://github.com/hplant6/cathode-es-de.
+
+# Original README: Cathode for ES-DE
 Cathode is an ES-DE theme designed with love as a tribute to the golden days of CRT gaming. Originally crafted for large TV displays, it has since evolved to support a wide variety of gaming handhelds. While standard aspect ratios are supported, new ones will be considered if enough requests are made. Cathode is always open to new features and suggestions, so feel free to add your own. 
 
 Feel free to explore the different color schemes and variations - happy gaming!

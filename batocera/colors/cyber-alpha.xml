@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>FF005C</highlightColor>
+        <baseColor>00B7C5</baseColor>
+        <subColor>575757</subColor>
+        <transColor>1BF2DD</transColor>
+        <gifColor>575757</gifColor>
+        <counterColor>ffffff</counterColor>
+        <selColor>1BF2DD</selColor>
+        <contColor>46736E</contColor>
+        <lineColor>00B7C550</lineColor>
+        <clock2>46736E</clock2>
+        <vidColor>C466FA</vidColor>
+        <vidSat>1</vidSat>
+        <arcadeLogo>FFDE00</arcadeLogo>
+        <consoleLogo>d4fffd</consoleLogo>
+        <computerLogo>FFFFFF</computerLogo>
+        <scrollSound>./../_inc/sounds/cyber/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/cyber/select.wav</selectSound>
+        <backSound>./../_inc/sounds/cyber/back.wav</backSound>
+        <launchSound>./../_inc/sounds/cyber/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/cyber/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/cyber/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/cyber/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

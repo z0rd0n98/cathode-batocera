@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>F25430</highlightColor>
+        <baseColor>A68A58</baseColor>
+        <subColor>0E416D</subColor>
+        <transColor>A68A58</transColor>
+        <gifColor>1463FF</gifColor>
+        <counterColor>F25430</counterColor>
+        <selColor>A68A58</selColor>
+        <contColor>0a3280</contColor>
+        <lineColor>A68A5850</lineColor>
+        <clock2>0a3280</clock2>
+        <vidColor>1463FF</vidColor>
+        <vidSat>0</vidSat>
+        <arcadeLogo>F25430</arcadeLogo>
+        <consoleLogo>F25430</consoleLogo>
+        <computerLogo>F25430</computerLogo>
+        <scrollSound>./../_inc/sounds/cathode/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/cathode/select.wav</selectSound>
+        <backSound>./../_inc/sounds/cathode/back.wav</backSound>
+        <launchSound>./../_inc/sounds/cathode/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/cathode/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/cathode/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/cathode/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

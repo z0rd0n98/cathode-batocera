@@ -1,0 +1,495 @@
+<!--
+    CATHODE for Batocera
+    Port of Cathode (cathode-es-de) by Henry P.  License: CC-BY-NC-SA
+    Every system folder defines ${art} (the Cathode artwork name) and then
+    includes this file.  All paths are relative to this file.
+-->
+<theme>
+    <formatVersion>7</formatVersion>
+
+    <variables>
+        <labelFont>./../_inc/fonts/Oxanium-Regular.ttf</labelFont>
+        <clockFont>./../_inc/fonts/LCDfont.ttf</clockFont>
+        <pFont>./../_inc/fonts/IBMPlexMono-Light.ttf</pFont>
+        <h2Font>./../_inc/fonts/road-rage.otf</h2Font>
+        <listFont>./../_inc/fonts/VCR_OSD_MONO.ttf</listFont>
+        <helpFont>./../_inc/fonts/Oxanium-SemiBold.ttf</helpFont>
+        <inc>./../_inc</inc>
+        <!-- Overlay/clock artwork, replaced per aspect ratio below -->
+        <overlay>16-9overlay.png</overlay>
+        <clocks>16-9Clocks.png</clocks>
+    </variables>
+    <variables if="${screen.ratio} == '4/3' || ${screen.ratio} == '5/4' || ${screen.ratio} == '1/1'">
+        <overlay>4-3overlay.png</overlay>
+        <clocks>4-3Clocks.png</clocks>
+    </variables>
+    <variables if="${screen.ratio} == '16/10'">
+        <overlay>16-10overlay.png</overlay>
+        <clocks>16-10clocks.png</clocks>
+    </variables>
+    <variables if="${screen.ratio} == '21/9'">
+        <overlay>21-9overlay.png</overlay>
+        <clocks>21-9Clocks.png</clocks>
+    </variables>
+    <variables if="${screen.ratio} == '3/2'">
+        <overlay>3-2overlay.png</overlay>
+        <clocks>3-2clocks.png</clocks>
+    </variables>
+
+    <!-- Theme options shown in Batocera's UI settings > theme configuration -->
+    <include>./subsets.xml</include>
+
+    <subset name="media" displayName="Background and preview media">
+        <include name="videos" displayName="Videos">./media/videos.xml</include>
+        <include name="images" displayName="Animated system view, still game previews">./media/images.xml</include>
+        <include name="stills" displayName="No videos (low-power devices)">./media/stills.xml</include>
+    </subset>
+    <subset name="clockframe" displayName="CRT clock frame">
+        <include name="on" displayName="On">./media/clock-on.xml</include>
+        <include name="off" displayName="Off">./media/clock-off.xml</include>
+    </subset>
+
+    <!-- ===================== Everywhere ===================== -->
+    <view name="screen">
+        <text name="clock">
+            <pos>0.995 0.996</pos>
+            <origin>1 1</origin>
+            <size>0.2 0.05</size>
+            <fontPath>${clockFont}</fontPath>
+            <fontSize>0.045</fontSize>
+            <color>${highlightColor}</color>
+            <alignment>right</alignment>
+            <zIndex>101</zIndex>
+        </text>
+    </view>
+
+    <view name="system, basic, detailed, grid, video">
+        <helpsystem name="help">
+            <pos>0.5 0.955</pos>
+            <origin>0.5 0</origin>
+            <textColor>${baseColor}B0</textColor>
+            <iconColor>${highlightColor}C0</iconColor>
+            <fontPath>${helpFont}</fontPath>
+            <fontSize>${paraFontSize}</fontSize>
+        </helpsystem>
+        <image name="clockOverlay" extra="true">
+            <visible>${clockVisible}</visible>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${inc}/images/${overlay}</path>
+            <color>${clock2}</color>
+            <zIndex>100</zIndex>
+        </image>
+        <image name="clockBG" extra="true">
+            <visible>${clockVisible}</visible>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${inc}/images/${clocks}</path>
+            <zIndex>99</zIndex>
+        </image>
+    </view>
+
+    <!-- ===================== System view ===================== -->
+    <view name="system">
+        <image name="systemBgImage" extra="true">
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${inc}/systems/system-view/images/${art}.webp</path>
+            <default>${inc}/systems/system-view/images/default.webp</default>
+            <color>${vidColor}</color>
+            <saturation>${vidSat}</saturation>
+            <zIndex>8</zIndex>
+        </image>
+        <video name="systemBgVideo" extra="true">
+            <visible>${systemVideo}</visible>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${inc}/systems/system-view/1080p/${art}.mp4</path>
+            <default>${inc}/systems/system-view/1080p/default.mp4</default>
+            <audio>false</audio>
+            <loops>-1</loops>
+            <delay>0.3</delay>
+            <effect>none</effect>
+            <color>${vidColor}</color>
+            <saturation>${vidSat}</saturation>
+            <zIndex>9</zIndex>
+        </video>
+        <image name="system-controllers-outline" extra="true">
+            <pos>0.57 0.80</pos>
+            <origin>1 0.5</origin>
+            <maxSize>0.16 0.15</maxSize>
+            <path>${inc}/systems/system-controllers-outline/${art}.svg</path>
+            <default>${inc}/systems/system-controllers-outline/default.svg</default>
+            <color>${contColor}</color>
+            <zIndex>11</zIndex>
+        </image>
+        <text name="system-description" extra="true">
+            <visible>${remove}</visible>
+            <text>${systemDescription}</text>
+            <pos>0.5 0.895</pos>
+            <origin>0.5 1</origin>
+            <size>0.5 0.07</size>
+            <fontPath>${pFont}</fontPath>
+            <fontSize>${paraFontSize}</fontSize>
+            <lineSpacing>1.5</lineSpacing>
+            <color>${transColor}</color>
+            <alignment>center</alignment>
+            <verticalAlignment>bottom</verticalAlignment>
+            <autoScroll>vertical</autoScroll>
+            <zIndex>12</zIndex>
+        </text>
+
+        <carousel name="systemcarousel">
+            <type>horizontal</type>
+            <pos>0 0.2</pos>
+            <size>1 0.4</size>
+            <color>00000000</color>
+            <logoSize>0.25 0.125</logoSize>
+            <logoScale>1.7</logoScale>
+            <maxLogoCount>3</maxLogoCount>
+            <minLogoOpacity>0.5</minLogoOpacity>
+            <defaultTransition>fade</defaultTransition>
+            <scrollSound>${sysbrowseSound}</scrollSound>
+            <zIndex>40</zIndex>
+        </carousel>
+        <image name="logo">
+            <path>${inc}/systems/logos/${art}.webp</path>
+            <default>${inc}/systems/logos/default.webp</default>
+            <color>${highlightColor}</color>
+            <saturation>0</saturation>
+        </image>
+        <text name="logoText">
+            <fontPath>${h2Font}</fontPath>
+            <color>${highlightColor}</color>
+            <forceUppercase>true</forceUppercase>
+        </text>
+        <text name="systemInfo">
+            <pos>0 0.25</pos>
+            <size>1 0.05</size>
+            <fontPath>${labelFont}</fontPath>
+            <fontSize>${labelFontSize}</fontSize>
+            <color>${transColor}</color>
+            <backgroundColor>00000000</backgroundColor>
+            <forceUppercase>true</forceUppercase>
+            <alignment>center</alignment>
+        </text>
+    </view>
+
+    <!-- ===================== Game lists (shared) ===================== -->
+    <view name="basic, detailed, grid, video">
+        <image name="background">
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${inc}/images/listBG.webp</path>
+            <color>${vidColor}</color>
+            <saturation>${vidSat}</saturation>
+            <zIndex>0</zIndex>
+        </image>
+        <video name="listBgVideo" extra="true">
+            <visible>${listVideo}</visible>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${inc}/images/listBG.mp4</path>
+            <audio>false</audio>
+            <loops>-1</loops>
+            <effect>none</effect>
+            <color>${vidColor}</color>
+            <saturation>${vidSat}</saturation>
+            <zIndex>1</zIndex>
+        </video>
+        <image name="logo">
+            <pos>0.02 0.02</pos>
+            <maxSize>0.15 0.07</maxSize>
+            <origin>0 0</origin>
+            <path>${inc}/systems/logos/${art}.webp</path>
+            <default>${inc}/systems/logos/default.webp</default>
+            <color>${highlightColor}</color>
+            <saturation>0</saturation>
+            <zIndex>50</zIndex>
+        </image>
+        <text name="logoText">
+            <pos>0.02 0.02</pos>
+            <size>0.3 0.07</size>
+            <fontPath>${h2Font}</fontPath>
+            <color>${highlightColor}</color>
+            <alignment>left</alignment>
+            <forceUppercase>true</forceUppercase>
+        </text>
+        <text name="gcount" extra="true">
+            <text>{system:total} GAMES</text>
+            <pos>0.178 0.053</pos>
+            <size>0.2 0.03</size>
+            <origin>0 0.5</origin>
+            <fontPath>${listFont}</fontPath>
+            <fontSize>0.025</fontSize>
+            <color>${transColor}</color>
+            <alignment>right</alignment>
+            <zIndex>50</zIndex>
+        </text>
+    </view>
+
+    <!-- Preview pane used by detailed / video / grid -->
+    <view name="detailed, video, grid">
+        <image name="frame" extra="true">
+            <pos>0.014 0.09</pos>
+            <size>0.372 0.39</size>
+            <path>${inc}/images/frame2.gif</path>
+            <opacity>0.7</opacity>
+            <zIndex>36</zIndex>
+        </image>
+        <image name="md_image">
+            <pos>0.2 0.284</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.36 0.36</maxSize>
+            <opacity>0.75</opacity>
+            <default>${inc}/images/empty-state.webp</default>
+            <zIndex>30</zIndex>
+        </image>
+        <video name="md_video">
+            <visible>${gameVideo}</visible>
+            <pos>0.2 0.284</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.36 0.36</maxSize>
+            <delay>0.4</delay>
+            <showSnapshotNoVideo>true</showSnapshotNoVideo>
+            <showSnapshotDelay>true</showSnapshotDelay>
+            <snapshotSource>image</snapshotSource>
+            <effect>none</effect>
+            <opacity>0.75</opacity>
+            <roundCorners>0.01</roundCorners>
+            <zIndex>31</zIndex>
+        </video>
+        <image name="videothumbtop" extra="true">
+            <pos>0.2 0.284</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.36 0.36</maxSize>
+            <path>${inc}/images/cover.gif</path>
+            <opacity>0.1</opacity>
+            <zIndex>33</zIndex>
+        </image>
+        <image name="md_marquee">
+            <pos>0.41 0.065</pos>
+            <maxSize>0.25 0.15</maxSize>
+            <origin>0 0</origin>
+            <zIndex>45</zIndex>
+        </image>
+
+        <image name="line1" extra="true"><pos>0.02 0.515</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line2" extra="true"><pos>0.02 0.565</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line3" extra="true"><pos>0.02 0.615</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line4" extra="true"><pos>0.02 0.885</pos><origin>0 0.5</origin><maxSize>0.36 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+        <image name="line5" extra="true"><pos>0.41 0.27</pos><origin>0 0.5</origin><maxSize>0.56 0.5</maxSize><path>${inc}/images/line.svg</path><color>${lineColor}</color><zIndex>70</zIndex></image>
+
+        <image name="players-icon" extra="true"><pos>0.115 0.54</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/icon-players.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
+        <image name="genre-icon" extra="true"><pos>0.17 0.54</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/genre.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
+        <image name="date-icon" extra="true"><pos>0.02 0.59</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/release-date.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
+        <image name="developer-icon" extra="true"><pos>0.09 0.59</pos><origin>0 0.5</origin><maxSize>0.027 0.027</maxSize><path>${inc}/images/icon-developer.svg</path><color>${highlightColor}</color><zIndex>65</zIndex></image>
+        <image name="favorite-icon" extra="true"><visible>{game:favorite}</visible><pos>0.02 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>${inc}/images/badge-favorite.svg</path><color>cccccc</color><zIndex>65</zIndex></image>
+        <image name="manual-icon" extra="true"><visible>{game:hasManual}</visible><pos>0.05 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>${inc}/images/badge-manual.svg</path><color>cccccc</color><zIndex>65</zIndex></image>
+        <image name="kidgame-icon" extra="true"><visible>{game:kidGame}</visible><pos>0.08 0.915</pos><origin>0 0.5</origin><maxSize>0.025 0.025</maxSize><path>${inc}/images/badge-kidgame.svg</path><color>cccccc</color><zIndex>65</zIndex></image>
+
+        <text name="md_name">
+            <pos>0.02 0.49</pos>
+            <origin>0 0.5</origin>
+            <size>0.36 0.035</size>
+            <fontPath>${labelFont}</fontPath>
+            <fontSize>${labelFontSize}</fontSize>
+            <forceUppercase>true</forceUppercase>
+            <color>${transColor}</color>
+            <singleLineScroll>true</singleLineScroll>
+            <zIndex>65</zIndex>
+        </text>
+        <rating name="md_rating">
+            <pos>0.02 0.54</pos>
+            <origin>0 0.5</origin>
+            <size>0 0.03</size>
+            <filledPath>${inc}/images/star_filled.svg</filledPath>
+            <unfilledPath>${inc}/images/star_unfilled.svg</unfilledPath>
+            <color>${highlightColor}</color>
+            <zIndex>65</zIndex>
+        </rating>
+        <text name="md_players">
+            <pos>0.135 0.54</pos>
+            <origin>0 0.5</origin>
+            <size>0.035 0.035</size>
+            <fontPath>${labelFont}</fontPath>
+            <fontSize>${labelFontSize}</fontSize>
+            <color>${transColor}</color>
+            <zIndex>65</zIndex>
+        </text>
+        <text name="md_genre">
+            <pos>0.19 0.54</pos>
+            <origin>0 0.5</origin>
+            <size>0.19 0.035</size>
+            <fontPath>${labelFont}</fontPath>
+            <fontSize>${labelFontSize}</fontSize>
+            <forceUppercase>true</forceUppercase>
+            <color>${transColor}</color>
+            <singleLineScroll>true</singleLineScroll>
+            <zIndex>65</zIndex>
+        </text>
+        <datetime name="md_releasedate">
+            <pos>0.04 0.59</pos>
+            <origin>0 0.5</origin>
+            <size>0.05 0.035</size>
+            <format>%Y</format>
+            <fontPath>${labelFont}</fontPath>
+            <fontSize>${labelFontSize}</fontSize>
+            <color>${transColor}</color>
+            <zIndex>65</zIndex>
+        </datetime>
+        <text name="md_developer">
+            <pos>0.11 0.59</pos>
+            <origin>0 0.5</origin>
+            <size>0.27 0.035</size>
+            <fontPath>${labelFont}</fontPath>
+            <fontSize>${labelFontSize}</fontSize>
+            <forceUppercase>true</forceUppercase>
+            <color>${transColor}</color>
+            <singleLineScroll>true</singleLineScroll>
+            <zIndex>65</zIndex>
+        </text>
+        <datetime name="md_lastplayed">
+            <pos>0.79 0.082</pos>
+            <origin>0 0.5</origin>
+            <size>0.2 0.04</size>
+            <displayRelative>true</displayRelative>
+            <fontPath>${listFont}</fontPath>
+            <fontSize>0.03</fontSize>
+            <forceUppercase>true</forceUppercase>
+            <color>${transColor}</color>
+            <zIndex>65</zIndex>
+        </datetime>
+        <text name="md_gametime">
+            <pos>0.79 0.152</pos>
+            <origin>0 0.5</origin>
+            <size>0.2 0.04</size>
+            <fontPath>${listFont}</fontPath>
+            <fontSize>0.03</fontSize>
+            <forceUppercase>true</forceUppercase>
+            <color>${transColor}</color>
+            <zIndex>65</zIndex>
+        </text>
+        <image name="DesContainer" extra="true">
+            <pos>0.02 0.62</pos>
+            <size>0.36 0.26</size>
+            <path>${inc}/images/grad.webp</path>
+            <rotation>180</rotation>
+            <rotationOrigin>0.5 0.5</rotationOrigin>
+            <opacity>0.6</opacity>
+            <color>${lineColor}</color>
+            <zIndex>37</zIndex>
+        </image>
+        <text name="md_description">
+            <pos>0.03 0.635</pos>
+            <size>0.35 0.235</size>
+            <fontPath>${pFont}</fontPath>
+            <fontSize>${paraFontSize}</fontSize>
+            <lineSpacing>1.5</lineSpacing>
+            <color>${baseColor}</color>
+            <autoScroll>vertical</autoScroll>
+            <zIndex>65</zIndex>
+        </text>
+        <text name="md_lbl_rating, md_lbl_releasedate, md_lbl_developer, md_lbl_publisher, md_lbl_genre, md_lbl_players, md_lbl_lastplayed, md_lbl_playcount, md_lbl_gametime">
+            <visible>false</visible>
+        </text>
+        <text name="md_publisher, md_playcount">
+            <visible>false</visible>
+        </text>
+    </view>
+
+    <!-- ===================== List layout ===================== -->
+    <view name="basic, detailed, video">
+        <textlist name="gamelist">
+            <pos>0.41 0.29</pos>
+            <size>0.55 0.6</size>
+            <origin>0 0</origin>
+            <fontPath>${listFont}</fontPath>
+            <fontSize>${listFontSize}</fontSize>
+            <lineSpacing>${listLineSpacing}</lineSpacing>
+            <alignment>left</alignment>
+            <horizontalMargin>0.01</horizontalMargin>
+            <selectorColor>${highlightColor}30</selectorColor>
+            <primaryColor>${transColor}</primaryColor>
+            <secondaryColor>${baseColor}80</secondaryColor>
+            <selectedColor>${highlightColor}</selectedColor>
+            <scrollSound>${scrollSound}</scrollSound>
+            <forceUppercase>false</forceUppercase>
+            <scrollbarColor>${highlightColor}60</scrollbarColor>
+            <scrollbarSize>0.003</scrollbarSize>
+            <zIndex>20</zIndex>
+        </textlist>
+    </view>
+
+    <!-- ===================== Grid layout ===================== -->
+    <view name="grid">
+        <image name="background">
+            <path>${inc}/images/gridBG.webp</path>
+        </image>
+        <video name="listBgVideo">
+            <path>${inc}/images/gridBG.mp4</path>
+        </video>
+        <imagegrid name="gamegrid">
+            <pos>0.41 0.29</pos>
+            <size>0.56 0.6</size>
+            <margin>0.01 0.015</margin>
+            <autoLayout>4 2</autoLayout>
+            <autoLayoutSelectedZoom>1.06</autoLayoutSelectedZoom>
+            <imageSource>boxart</imageSource>
+            <gameImage>${inc}/images/default-box.webp</gameImage>
+            <folderImage>${inc}/images/folder.webp</folderImage>
+            <scrollSound>${scrollSound}</scrollSound>
+            <scrollbarColor>${highlightColor}60</scrollbarColor>
+            <scrollbarSize>0.003</scrollbarSize>
+            <zIndex>20</zIndex>
+        </imagegrid>
+        <gridtile name="default">
+            <padding>0.006 0.006</padding>
+            <backgroundColor>00000000</backgroundColor>
+            <imageColor>FFFFFFB0</imageColor>
+            <selectionMode>image</selectionMode>
+            <imageSizeMode>maxSize</imageSizeMode>
+        </gridtile>
+        <gridtile name="selected">
+            <backgroundColor>${highlightColor}40</backgroundColor>
+            <imageColor>FFFFFFFF</imageColor>
+        </gridtile>
+        <text name="gridtile">
+            <fontPath>${listFont}</fontPath>
+            <fontSize>${metaFontSize}</fontSize>
+            <color>${transColor}</color>
+            <backgroundColor>00000000</backgroundColor>
+        </text>
+        <text name="gridtile_selected">
+            <color>${highlightColor}</color>
+        </text>
+    </view>
+
+    <!-- ===================== Aspect ratio adjustments ===================== -->
+    <view name="basic, detailed, video" if="${screen.ratio} == '4/3' || ${screen.ratio} == '5/4' || ${screen.ratio} == '1/1'">
+        <textlist name="gamelist">
+            <pos>0.52 0.3</pos>
+            <size>0.42 0.61</size>
+        </textlist>
+    </view>
+    <view name="grid" if="${screen.ratio} == '4/3' || ${screen.ratio} == '5/4' || ${screen.ratio} == '1/1'">
+        <imagegrid name="gamegrid">
+            <autoLayout>3 2</autoLayout>
+        </imagegrid>
+    </view>
+    <view name="system" if="${screen.ratio} == '21/9'">
+        <carousel name="systemcarousel">
+            <logoSize>0.24 0.12</logoSize>
+        </carousel>
+        <image name="system-controllers-outline">
+            <pos>0.545 0.82</pos>
+            <maxSize>0.13 0.13</maxSize>
+        </image>
+    </view>
+
+    <!-- Small screens (GPi case, 320x240 handhelds): hide the busiest extras -->
+    <view name="detailed, video, grid" tinyScreen="true">
+        <text name="md_description"><visible>false</visible></text>
+        <image name="DesContainer, frame, videothumbtop"><visible>false</visible></image>
+    </view>
+</theme>

@@ -1,0 +1,27 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <highlightColor>F20505</highlightColor>
+        <baseColor>590202</baseColor>
+        <subColor>590202</subColor>
+        <transColor>A60303</transColor>
+        <gifColor>F20505</gifColor>
+        <counterColor>F20505</counterColor>
+        <selColor>F20505</selColor>
+        <contColor>F20505</contColor>
+        <lineColor>59020250</lineColor>
+        <clock2>F20505</clock2>
+        <vidColor>A60303</vidColor>
+        <vidSat>0</vidSat>
+        <arcadeLogo>F20505</arcadeLogo>
+        <consoleLogo>F20505</consoleLogo>
+        <computerLogo>F20505</computerLogo>
+        <scrollSound>./../_inc/sounds/8bit/scroll.wav</scrollSound>
+        <selectSound>./../_inc/sounds/8bit/select.wav</selectSound>
+        <backSound>./../_inc/sounds/8bit/back.wav</backSound>
+        <launchSound>./../_inc/sounds/8bit/launch.wav</launchSound>
+        <favSound>./../_inc/sounds/8bit/favorite.wav</favSound>
+        <sysbrowseSound>./../_inc/sounds/8bit/systembrowse.wav</sysbrowseSound>
+        <quicksysselectSound>./../_inc/sounds/8bit/quicksysselect.wav</quicksysselectSound>
+    </variables>
+</theme>

@@ -1,0 +1,22 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <subset name="colorset" displayName="Color scheme">
+        <include name="classic-red" displayName="Classic (Red)">./colors/classic-red.xml</include>
+        <include name="classic-blue" displayName="Classic (Blue)">./colors/classic-blue.xml</include>
+        <include name="classic-yellow" displayName="Classic (Yellow)">./colors/classic-yellow.xml</include>
+        <include name="cyber-alpha" displayName="Cyber Neon">./colors/cyber-alpha.xml</include>
+        <include name="cyber-beta" displayName="Cyber Teal">./colors/cyber-beta.xml</include>
+        <include name="dark" displayName="Resident Eerie">./colors/dark.xml</include>
+        <include name="Nautical" displayName="Nautical">./colors/Nautical.xml</include>
+        <include name="Grape" displayName="Grape">./colors/Grape.xml</include>
+        <include name="Gameboy" displayName="Gameboy">./colors/Gameboy.xml</include>
+        <include name="Virtualboy" displayName="Virtualboy">./colors/Virtualboy.xml</include>
+        <include name="xbox" displayName="Xbox Live">./colors/xbox.xml</include>
+        <include name="OrangeCathode" displayName="Orange Phosphor">./colors/OrangeCathode.xml</include>
+    </subset>
+    <subset name="fontsize" displayName="Font size">
+        <include name="medium" displayName="Medium">./fontsizes/medium.xml</include>
+        <include name="large" displayName="Large">./fontsizes/large.xml</include>
+        <include name="small" displayName="Small">./fontsizes/small.xml</include>
+    </subset>
+</theme>

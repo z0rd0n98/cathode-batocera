@@ -1,0 +1,23 @@
+<theme>
+    <formatVersion>7</formatVersion>
+    <variables>
+        <paraFontSize>0.02</paraFontSize>
+        <listFontSize>0.027</listFontSize>
+        <labelFontSize>0.02</labelFontSize>
+        <caraFontSize>0.052</caraFontSize>
+        <titlesFontSize>0.022</titlesFontSize>
+        <titlemFontSize>0.024</titlemFontSize>
+        <titlemmFontSize>0.03</titlemmFontSize>
+        <metaFontSize>0.024</metaFontSize>
+        <titlelFontSize>0.036</titlelFontSize>
+        <listLineSpacing>1.81</listLineSpacing>
+        <listPos>0.0397 .284</listPos>
+        <selectorOffset>.041</selectorOffset>
+        <gridDate>0.875 .1</gridDate>
+        <glistInfo>.795 0.045</glistInfo>
+        <gbadge>0.535 .054</gbadge>
+        <remove>false</remove>
+        <mobileStat>true</mobileStat>
+        <helpPos>0.5 0.975</helpPos>
+    </variables>
+</theme>
