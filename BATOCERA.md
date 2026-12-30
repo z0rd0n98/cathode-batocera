@@ -40,7 +40,7 @@ The default root password is `linux`.
 ```bash
 ssh root@batocera.local
 cd /userdata/themes
-git clone <url-of-this-repository> cathode-es-de
+git clone https://github.com/z0rd0n98/cathode-batocera.git cathode-es-de
 ```
 
 ### Activate it
