@@ -2,6 +2,10 @@
 
 > This fork has been ported to Batocera. See [BATOCERA.md](BATOCERA.md) for all install options, theme settings and maintenance notes. The original ES-DE layouts are in the git history and upstream at https://github.com/hplant6/cathode-es-de.
 
+## Credits
+
+Cathode was designed and built by [Henry Plant (hplant6)](https://github.com/hplant6), and all of its artwork, videos and layouts are his work. The original theme is [Cathode for ES-DE](https://github.com/hplant6/cathode-es-de). This repository is an unofficial fork that only adapts it to run on Batocera. It is not affiliated with or endorsed by the original author or the ES-DE project, and support requests for the Batocera port should go to this fork, not upstream.
+
 ## Install on Batocera
 
 You need Batocera v39 or newer and about 1 GB free on the `share` partition. The port is on the `batocera-port` branch.
